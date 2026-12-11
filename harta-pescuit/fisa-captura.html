@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fișa de captură · AJVPS Caraș-Severin</title>
+<style>
+:root{--bg:#0f2a24;--bg2:#16392f;--line:#2b5a4c;--ink:#f2f5f0;--mute:#a9bdb4;--acc:#ffcf4a;--paper:#f6f8f5;--dark:#17231f;--red:#c0392b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--paper);color:var(--dark)}
+header{background:var(--bg);color:var(--ink);padding:18px 28px;display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap}
+header h1{margin:0;font-size:24px;line-height:1.15}
+header p{margin:2px 0 0;color:var(--mute);font-size:13px}
+header .who{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+header label{font-size:12px;color:var(--mute);display:flex;flex-direction:column;gap:3px}
+header input{background:var(--bg2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 9px;font:inherit;width:180px}
+.nav{color:var(--acc);font:600 14px system-ui;text-decoration:none;display:inline-block;margin-bottom:6px}
+main{display:grid;grid-template-columns:minmax(380px,460px) 1fr;gap:24px;padding:24px 28px;max-width:1400px;margin:0 auto}
+.card{background:#fff;border:1px solid #dce4df;border-radius:14px;padding:18px 20px}
+h2{font-size:18px;margin:0 0 12px}
+h3{font-size:15px;margin:18px 0 8px}
+label.f{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{font:inherit;border:1px solid #c8d3cd;border-radius:8px;padding:8px 10px;width:100%;background:#fff;color:var(--dark)}
+input:focus,select:focus,textarea:focus{outline:2px solid #2e86ab;outline-offset:0;border-color:#2e86ab}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+table{width:100%;border-collapse:collapse}
+#sp th{font-size:12px;text-align:left;color:#55665f;font-weight:600;padding:4px 4px}
+#sp td{padding:3px 4px}
+#sp td:nth-child(2),#sp td:nth-child(3){width:92px}
+#sp td:last-child{width:34px}
+.x{border:0;background:none;color:#8a9a93;font-size:20px;cursor:pointer;line-height:1;padding:4px 6px;border-radius:6px}
+.x:hover{color:var(--red);background:#fbeaea}
+.btn{border:0;border-radius:10px;padding:10px 16px;font:600 14px system-ui;cursor:pointer;min-height:40px}
+.pri{background:var(--bg);color:#fff}.pri:hover{background:#1b4a3d}
+.sec{background:#e7eee9;color:var(--dark)}.sec:hover{background:#d8e3dc}
+.acc{background:var(--acc);color:var(--dark)}
+.link{background:none;border:0;color:#1d6f93;cursor:pointer;font:600 14px system-ui;padding:6px 0}
+.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.msg{font-size:13px;margin-top:10px;min-height:18px}
+.msg.err{color:var(--red)}.msg.ok{color:#1b7a4f}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.tab{border:1px solid #c8d3cd;background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font:600 13px system-ui;color:var(--dark)}
+.tab.on{background:var(--bg);border-color:var(--bg);color:#fff}
+.tabs .sp{flex:1}
+.tabs select{width:auto;padding:6px 10px}
+.list table th{font-size:12px;text-align:left;color:#55665f;font-weight:600;border-bottom:2px solid #dce4df;padding:8px 8px}
+.list table td{border-bottom:1px solid #e8eeea;padding:8px 8px;vertical-align:top}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.list tr.ed td{background:#fff8dc}
+.list tfoot td{font-weight:700;border-top:2px solid #dce4df;border-bottom:0}
+.mini{font-size:12px;color:#55665f}
+.empty{color:#55665f;padding:24px 0;text-align:center}
+.info{margin-top:24px;font-size:13px;color:#3d4d47}
+.info p{margin:6px 0}
+.info b{color:var(--dark)}
+.exp{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid #e8eeea}
+#print{display:none}
+#view{overflow-x:auto}
+.mob{display:none}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:12px;gap:14px}header{padding:12px 14px;gap:10px}header .who{margin-left:0;width:100%}header .who label{flex:1 1 140px}header input{width:100%}
+ .card{padding:14px}.list table th,.list table td{padding:6px 4px}.list table{font-size:14px}.exp .btn{flex:1 1 100%}.list table{font-size:13px}.mob{display:block}.desk{display:none}.tabs .sp{display:none}
+ #sp td:nth-child(2),#sp td:nth-child(3){width:74px}input,select,textarea{font-size:16px}}
+/* ---------- tipărire / PDF ---------- */
+@media print{
+ @page{size:A4;margin:14mm}
+ body{background:#fff}
+ header,main{display:none!important}
+ #print{display:block;font-size:11pt;color:#000}
+ #print h1{font-size:15pt;margin:0 0 12pt;text-align:center}
+ #print .hl{margin:0 0 6pt;font-size:11pt}
+ #print table{width:100%;border-collapse:collapse;margin:10pt 0 4pt}
+ #print th,#print td{border:1px solid #000;padding:3pt 4pt;font-size:10pt;text-align:left;vertical-align:top}
+ #print th{text-align:center;vertical-align:middle;font-weight:700}
+ #print td.n{text-align:right}#print .c{text-align:center}
+ #print .note{font-size:9pt;font-style:italic;margin:2pt 0 0}
+ #print .sig{text-align:right;margin-top:18pt;font-size:11pt}
+ #print tr{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <a class="nav" id="toMap" href="harta-pescuit.html">← Harta tronsoanelor</a>
+  <h1>Fișa de captură</h1>
+  <p>AJVPS Caraș-Severin · pescuit recreativ · completează după fiecare partidă</p>
+ </div>
+ <div class="who">
+  <label>Nume/prenume titular permis<input id="pNume" autocomplete="name"></label>
+  <label>Serie permis<input id="pPermis"></label>
+  <label>Data eliberării permisului<input type="date" id="pEmis"></label>
+ </div>
+</header>
+
+<main>
+ <section class="card">
+  <h2 id="fTitle">Partidă nouă</h2>
+  <div class="row2">
+   <div><label class="f" for="fData">Data</label><input type="date" id="fData"></div>
+   <div><label class="f" for="fZona">Zona de pescuit (nume sau repere)</label><select id="fZona"></select></div>
+  </div>
+  <div id="altaWrap" hidden><label class="f" for="fAlta">Numele zonei</label><input id="fAlta" placeholder="ex. Lacul Trei Ape"></div>
+
+  <h3>Capturi</h3>
+  <table id="sp">
+   <thead><tr><th>Specia capturată</th><th>Cantitate (kg)</th><th>Eliberată* (buc.)</th><th></th></tr></thead>
+   <tbody></tbody>
+  </table>
+  <button class="link" id="addSp" type="button">+ Adaugă o specie</button>
+  <p class="mini">* Se va nota cantitatea de pește eliberată, pe specii, dacă aceasta nu a fost reținută sau a depășit limita legală de 5 kg/zi.</p>
+  <p class="mini">Fără capturi? Lasă rândurile goale: partida se salvează cu „fără captură”.</p>
+
+  <label class="f" for="fObs">Observații (opțional)</label>
+  <textarea id="fObs" rows="2"></textarea>
+
+  <div class="actions">
+   <button class="btn pri" id="save" type="button">Salvează partida</button>
+   <button class="btn sec" id="cancel" type="button" hidden>Renunță la modificare</button>
+  </div>
+  <div class="msg" id="msg" role="status"></div>
+
+  <div class="info">
+   <p><b>De ce:</b> conform Ordinului MADR nr. 260/2026 (art. 3), fișa de captură face parte din permisul de pescuit recreativ. Se completează pentru fiecare zonă, imediat după fiecare partidă: data, zona, speciile, cantitatea reținută (kg) și cantitatea eliberată (bucăți).</p>
+   <p><b>Predare:</b> pentru apele AJVPS Caraș-Severin, fișa se predă asociației care a emis permisul. Asociația raportează centralizat la ANPA până la 28 februarie a anului următor. Termenul de predare la asociație îl anunță AJVPS Caraș-Severin.</p>
+   <p><b>Unde se păstrează datele:</b> doar pe acest dispozitiv (în browser sau în aplicație). Fă din când în când „Copie de siguranță”.</p>
+  </div>
+ </section>
+
+ <section class="card list">
+  <div class="tabs">
+   <button class="tab on" data-v="part" type="button">Partidele mele</button>
+   <button class="tab" data-v="cent" type="button">Centralizator pe zone</button>
+   <span class="sp"></span>
+   <label class="mini" for="fAn">Anul</label><select id="fAn"></select>
+  </div>
+  <div id="view"></div>
+  <div class="exp">
+   <button class="btn acc" id="print1" type="button">Tipărește / salvează PDF pentru asociație</button>
+   <button class="btn sec" id="csv" type="button">Export Excel (CSV)</button>
+   <span class="sp" style="flex:1"></span>
+   <button class="btn sec" id="backup" type="button">Copie de siguranță</button>
+   <button class="btn sec" id="restore" type="button">Restaurează din copie</button>
+   <input type="file" id="file" accept=".json,application/json" hidden>
+  </div>
+ </section>
+</main>
+
+<div id="print"></div>
+
+<datalist id="specii"></datalist>
+
+<script>
+{
+const ZONE=[{"id": 1, "label": "1. Nera Inferioară (Șopotu Nou – pod Sasca Montană)"}, {"id": 2, "label": "2. Bârzava Inferioară (Breazova – pod Secu)"}, {"id": 3, "label": "3. Timișul Inferior (pod Slatina-Timiș (DJ 582) – confluența cu pârâul Cerneț)"}, {"id": 4, "label": "4. Râul Lung (izvoare – confluența cu râul Timiș)"}, {"id": 5, "label": "5. Râul Alb (izvoare – confluența cu Râul Lung)"}, {"id": 6, "label": "6. Minișul Inferior (aval baraj Miniș – confluența cu Nera)"}, {"id": 7, "label": "7. Gura Golumbului (lac de acumulare (baraj artificial))"}];
+const SPECII=["Păstrăv indigen","Păstrăv curcubeu","Fântânel","Lipan","Clean","Mreană","Mreană vânătă","Scobar","Morunaș","Cleanul mic","Știucă","Biban","Șalău","Somn","Avat","Crap","Caras","Plătică","Lin","Roșioară","Babușcă","Oblete"];
+const KEY="ajvpscs-fisa-captura-v1";
+const $=id=>document.getElementById(id);
+if(window.AndroidApp)$("toMap").href="index.html";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const kg=n=>(Math.round((+n||0)*100)/100).toLocaleString("ro-RO",{minimumFractionDigits:0,maximumFractionDigits:2});
+const dZ=d=>d?d.split("-").reverse().join("/"):"";
+const dRO=d=>d?d.split("-").reverse().join(".") :"";
+
+let db;try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!db||!Array.isArray(db.partide))db={pescar:{},partide:[]};
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){flash("Nu pot salva în browser: "+e.message,true);return false}};
+
+/* ---- pescar ---- */
+[["pNume","nume"],["pPermis","permis"],["pEmis","emis"]].forEach(([id,k])=>{
+ $(id).value=db.pescar[k]||"";$(id).addEventListener("input",e=>{db.pescar[k]=e.target.value.trim();persist()});
+});
+
+/* ---- zone ---- */
+const zoneShort=p=>zoneName(p).replace(/\s*\(.*\)$/,"");
+const zoneName=p=>p.zona==="alta"?(p.zonaAlta||"Altă zonă"):(ZONE.find(z=>String(z.id)===String(p.zona))?.label||p.zonaLabel||"?");
+$("fZona").innerHTML='<option value="">Alege zona…</option>'+ZONE.map(z=>`<option value="${esc(z.id)}">${esc(z.label)}</option>`).join("")+'<option value="alta">Altă zonă (scrie numele)</option>';
+$("fZona").onchange=()=>{$("altaWrap").hidden=$("fZona").value!=="alta"};
+$("specii").innerHTML=SPECII.map(s=>`<option value="${esc(s)}">`).join("");
+
+/* ---- randuri specii ---- */
+function addRow(s={}){
+ const tr=document.createElement("tr");
+ tr.innerHTML=`<td><input list="specii" class="sNume" placeholder="Specia" value="${esc(s.specie||"")}"></td>
+ <td><input type="number" class="sRet" min="0" step="0.01" inputmode="decimal" value="${s.retinut??""}"></td>
+ <td><input type="number" class="sEl" min="0" step="1" inputmode="numeric" value="${s.eliberat??""}"></td>
+ <td><button class="x" type="button" title="Șterge rândul" aria-label="Șterge rândul">×</button></td>`;
+ tr.querySelector(".x").onclick=()=>{tr.remove();if(!$("sp").tBodies[0].rows.length)addRow()};
+ $("sp").tBodies[0].appendChild(tr);return tr;
+}
+$("addSp").onclick=()=>addRow().querySelector(".sNume").focus();
+
+/* ---- formular ---- */
+let editId=null;
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+function resetForm(){
+ editId=null;$("fTitle").textContent="Partidă nouă";$("cancel").hidden=true;$("save").textContent="Salvează partida";
+ $("fData").value=today();$("fObs").value="";$("fAlta").value="";
+ $("sp").tBodies[0].innerHTML="";addRow();
+ render();
+}
+function fill(p){
+ editId=p.id;$("fTitle").textContent="Modifici partida din "+dRO(p.data);$("cancel").hidden=false;$("save").textContent="Salvează modificarea";
+ $("fData").value=p.data;$("fZona").value=p.zona;$("altaWrap").hidden=p.zona!=="alta";$("fAlta").value=p.zonaAlta||"";
+ $("fObs").value=p.obs||"";$("sp").tBodies[0].innerHTML="";
+ (p.capturi.length?p.capturi:[{}]).forEach(addRow);
+ render();scrollTo({top:0,behavior:"smooth"});
+}
+let ft;function flash(t,err){const m=$("msg");m.textContent=t;m.className="msg "+(err?"err":"ok");clearTimeout(ft);ft=setTimeout(()=>m.textContent="",5000)}
+
+$("save").onclick=()=>{
+ const data=$("fData").value,zona=$("fZona").value,alta=$("fAlta").value.trim();
+ if(!data)return flash("Completează data partidei.",true);
+ if(data>today())return flash("Data nu poate fi în viitor.",true);
+ if(!zona)return flash("Alege zona de pescuit.",true);
+ if(zona==="alta"&&!alta)return flash("Scrie numele zonei.",true);
+ const capturi=[];
+ for(const tr of $("sp").tBodies[0].rows){
+  const specie=tr.querySelector(".sNume").value.trim(),r=tr.querySelector(".sRet").value,e=tr.querySelector(".sEl").value;
+  if(!specie&&r===""&&e==="")continue;
+  if(!specie)return flash("Scrie specia pe fiecare rând completat.",true);
+  if((+r||0)<0||(+e||0)<0)return flash("Cantitățile nu pot fi negative.",true);
+  if(e!==""&&!Number.isInteger(+e))return flash(`Peștii eliberați se trec în bucăți, fără zecimale (${specie}).`,true);
+  if(r===""&&e==="")return flash(`Completează cantitatea pentru ${specie}.`,true);
+  capturi.push({specie,retinut:+r||0,eliberat:+e||0});
+ }
+ const z=ZONE.find(x=>String(x.id)===zona);
+ const p={id:editId||Date.now().toString(36)+Math.random().toString(36).slice(2,6),data,zona,zonaAlta:zona==="alta"?alta:"",zonaLabel:z?z.label:alta,capturi,obs:$("fObs").value.trim()};
+ if(editId)db.partide[db.partide.findIndex(x=>x.id===editId)]=p;else db.partide.push(p);
+ if(!persist())return;
+ const wasEdit=!!editId;year=data.slice(0,4);
+ const zi=db.partide.filter(x=>x.data===data).reduce((t,x)=>t+x.capturi.reduce((u,c)=>u+c.retinut,0),0);
+ resetForm();flash((wasEdit?"Modificarea a fost salvată.":"Partida a fost salvată.")+(zi>5?` Atenție: în ${dRO(data)} ai reținut ${kg(zi)} kg, peste limita legală de 5 kg/zi.`:""),zi>5);
+};
+$("cancel").onclick=resetForm;
+
+/* ---- vizualizare ---- */
+let view="part",year=String(new Date().getFullYear());
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));render()});
+$("fAn").onchange=()=>{year=$("fAn").value;render()};
+const ofYear=()=>db.partide.filter(p=>p.data.startsWith(year)).sort((a,b)=>a.data.localeCompare(b.data)||zoneName(a).localeCompare(zoneName(b)));
+function centralizator(list){
+ const m=new Map();
+ list.forEach(p=>{const zn=zoneName(p);if(!m.has(zn))m.set(zn,{zona:zn,partide:0,sp:new Map()});const z=m.get(zn);z.partide++;
+  p.capturi.forEach(c=>{const k=c.specie.trim();const s=z.sp.get(k)||{r:0,e:0};s.r+=c.retinut;s.e+=c.eliberat;z.sp.set(k,s)})});
+ return[...m.values()];
+}
+function render(){
+ const ani=new Set(db.partide.map(p=>p.data.slice(0,4)));ani.add(String(new Date().getFullYear()));ani.add(year);
+ $("fAn").innerHTML=[...ani].sort().reverse().map(a=>`<option${a===year?" selected":""}>${a}</option>`).join("");
+ const list=ofYear();
+ if(!list.length){$("view").innerHTML=`<p class="empty">Nicio partidă înregistrată în ${esc(year)}.</p>`;return}
+ if(view==="part"){
+  let R=0,E=0;
+  $("view").innerHTML=`<table><thead><tr><th>Data</th><th>Zona</th><th>Specia</th><th class="num">Cantitate (kg)</th><th class="num">Eliberată (buc.)</th><th class="desk"></th></tr></thead><tbody>`+
+  list.map(p=>{const cs=p.capturi.length?p.capturi:[null];
+   return cs.map((c,i)=>{if(c){R+=c.retinut;E+=c.eliberat}
+    return`<tr class="${p.id===editId?"ed":""}">${i?"<td></td><td></td>":`<td>${dRO(p.data)}<div class="mob"><button class="link" data-ed="${p.id}" type="button">Modifică</button> <button class="x" data-del="${p.id}" type="button" aria-label="Șterge partida">×</button></div></td><td>${esc(zoneShort(p))}${p.obs?`<div class="mini">${esc(p.obs)}</div>`:""}</td>`}
+    <td>${c?esc(c.specie):'<span class="mini">fără captură</span>'}</td><td class="num">${c?kg(c.retinut):"–"}</td><td class="num">${c?kg(c.eliberat):"–"}</td>
+    <td class="num desk">${i?"":`<button class="link" data-ed="${p.id}" type="button">Modifică</button> <button class="x" data-del="${p.id}" type="button" title="Șterge partida" aria-label="Șterge partida">×</button>`}</td></tr>`}).join("")}).join("")+
+  `</tbody><tfoot><tr><td colspan="3">Total ${list.length} partide în ${esc(year)}</td><td class="num">${kg(R)}</td><td class="num">${kg(E)}</td><td class="desk"></td></tr></tfoot></table>`;
+ }else{
+  $("view").innerHTML=centralizator(list).map(z=>`<h3>${esc(z.zona)} <span class="mini">· ${z.partide} ${z.partide===1?"partidă":"partide"}</span></h3>`+
+   (z.sp.size?`<table><thead><tr><th>Specia</th><th class="num">Cantitate (kg)</th><th class="num">Eliberată (buc.)</th></tr></thead><tbody>`+
+   [...z.sp].sort((a,b)=>a[0].localeCompare(b[0],"ro")).map(([s,v])=>`<tr><td>${esc(s)}</td><td class="num">${kg(v.r)}</td><td class="num">${kg(v.e)}</td></tr>`).join("")+`</tbody></table>`
+   :'<p class="mini">Fără capturi.</p>')).join("");
+ }
+}
+$("view").addEventListener("click",e=>{
+ const ed=e.target.closest("[data-ed]"),del=e.target.closest("[data-del]");
+ if(ed)fill(db.partide.find(p=>p.id===ed.dataset.ed));
+ if(del){const p=db.partide.find(x=>x.id===del.dataset.del);
+  if(confirm(`Ștergi partida din ${dRO(p.data)} (${zoneName(p)})?`)){db.partide=db.partide.filter(x=>x!==p);if(editId===p.id)resetForm();persist();render()}}
+});
+
+/* ---- export ---- */
+function download(name,text,type){if(window.AndroidApp&&AndroidApp.shareFile){AndroidApp.shareFile(name,type,text);return}const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+const slug=s=>(s||"pescar").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"");
+$("csv").onclick=()=>{
+ const list=ofYear();if(!list.length)return flash(`Nu ai partide în ${year}.`,true);
+ const q=v=>{v=String(v??"");return/[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ const num=n=>String(Math.round(n*100)/100).replace(".",",");
+ const rows=[["Nume/prenume titular","Serie permis","Data eliberarii","Nr. crt","Data","Zona de pescuit","Specia capturata","Cantitate (kg)","Cantitate eliberata (buc)","Observatii"]];
+ list.forEach((p,n)=>(p.capturi.length?p.capturi:[null]).forEach(c=>rows.push([db.pescar.nume,db.pescar.permis,dZ(db.pescar.emis),n+1,dZ(p.data),zoneName(p),c?c.specie:"fara captura",c?num(c.retinut):"0",c?num(c.eliberat):"0",p.obs])));
+ download(`fisa-captura-${year}-${slug(db.pescar.nume)}.csv`,"﻿"+rows.map(r=>r.map(q).join(";")).join("\r\n"),"text/csv;charset=utf-8");
+};
+$("backup").onclick=()=>download(`fisa-captura-copie-${today()}.json`,JSON.stringify(db,null,1),"application/json");
+$("restore").onclick=()=>$("file").click();
+$("file").onchange=async e=>{
+ const f=e.target.files[0];e.target.value="";if(!f)return;
+ try{const d=JSON.parse(await f.text());if(!d||!Array.isArray(d.partide))throw new Error("fișierul nu e o copie a fișei de captură");
+  const have=new Set(db.partide.map(p=>p.id));let n=0;
+  d.partide.forEach(p=>{if(p&&p.id&&p.data&&Array.isArray(p.capturi)&&!have.has(p.id)){db.partide.push(p);n++}});
+  if(!db.pescar.nume&&d.pescar)db.pescar=d.pescar;
+  persist();$("pNume").value=db.pescar.nume||"";$("pPermis").value=db.pescar.permis||"";$("pEmis").value=db.pescar.emis||"";
+  render();flash(`Am adăugat ${n} partide din copie.`);
+ }catch(err){flash("Nu pot citi copia: "+err.message,true)}
+};
+
+/* ---- tiparire ---- */
+function buildPrint(){
+ const list=ofYear(),P=db.pescar;
+ const rows=list.map((p,n)=>{const cs=p.capturi.length?p.capturi:[null],k=cs.length;
+  return cs.map((c,i)=>`<tr>${i?"":`<td rowspan="${k}" class="c">${n+1}</td><td rowspan="${k}">${dZ(p.data)}</td><td rowspan="${k}">${esc(zoneName(p))}</td>`}<td>${c?esc(c.specie):"fără captură"}</td><td class="n">${c&&c.retinut?kg(c.retinut):""}</td><td class="n">${c&&c.eliberat?kg(c.eliberat)+" buc.":""}</td>${i?"":`<td rowspan="${k}">${esc(p.obs||"")}</td>`}</tr>`).join("")}).join("");
+ $("print").innerHTML=`<h1>Fișă de captură pentru pescuitul recreativ</h1>
+ <p class="hl">Nume/prenume titular permis de pescuit recreativ: <b>${esc(P.nume||"")}</b></p>
+ <p class="hl">Serie permis/data eliberării: <b>${esc(P.permis||"")}</b> / <b>${P.emis?dZ(P.emis):"......./......./.........."}</b></p>
+ <table><thead><tr><th class="c" style="width:6%">Nr.<br>crt</th><th style="width:12%">Data<br>zi/lună/an</th><th style="width:22%">Zona de pescuit<br>(Nume sau repere)</th><th>Specia<br>capturată</th><th style="width:10%">Cantitate<br>(kg)</th><th style="width:11%">Cantitate<br>eliberată*</th><th style="width:16%">Observații</th></tr></thead>
+ <tbody>${rows||'<tr><td colspan="7">Nicio partidă.</td></tr>'}</tbody></table>
+ <p class="note">* Se va nota cantitatea de pește eliberată, pe specii, dacă aceasta nu a fost reținută sau a depășit limita legală de 5 kg/zi.</p>
+ <div class="sig">Semnătura,<br><br>..............................</div>`;
+}
+$("print1").onclick=()=>{if(!db.pescar.nume||!db.pescar.permis){flash("Completează sus numele și seria permisului înainte de tipărire.",true);$(db.pescar.nume?"pPermis":"pNume").focus();return}buildPrint();if(window.AndroidApp&&AndroidApp.printPage)AndroidApp.printPage("Fisa captura "+year);else print()};
+addEventListener("beforeprint",buildPrint);
+
+resetForm();
+}
+</script>
+</body>
+</html>
